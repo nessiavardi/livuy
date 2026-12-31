@@ -492,7 +492,7 @@
         <button class="btn btn--lg hero__go" id="qstart2" type="button">מתחילות</button>
       </div>
       <div class="scene" id="scene">
-        <div class="hint">אפשר גם לגרור אותה לדלת</div>
+        <div class="hint">אפשר לגרור אותה לדלת</div>
         <svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMax meet" aria-label="בחורה מול שלוש דלתות: עסק מאפס, העסק רץ, יוצרת תוכן. אפשר לגרור אותה לדלת" role="img">
           <defs>
             <linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6b8e7"/><stop offset="1" stop-color="#f2dded"/></linearGradient>
@@ -555,7 +555,6 @@
           <div class="h3i"><span class="bignum">3</span><span>הדלת שלך</span><small>רק אם תרצי שמישהי תלך איתך</small></div>
         </div>
         <button class="btn btn--lg" id="qstart" type="button"><span class="rl"><span>מתחילות</span><span aria-hidden="true">יאללה, שאלה ראשונה</span></span></button>
-        <p class="tiny">אפשר גם לדלג על השאלות ולגרור את הבחורה לדלת שמרגישה לך נכונה.</p>
       </div>
       <div class="qstep" data-i="0"><div class="t">איפה את היום?</div><div class="opts">
         <button data-d="a">עוד אין לי עסק. יש רעיון, יש רצון, ואין מערכת</button>
@@ -1275,8 +1274,11 @@
     girl.addEventListener("pointerdown", function(e){ if (girl.classList.contains("go")) return; dragging=true; var p=toSvg(e); sx=p.x-dx; sy=p.y-dy; girl.classList.remove("walking","think","back"); girl.classList.add("drag"); girl.setPointerCapture && girl.setPointerCapture(e.pointerId); e.preventDefault(); });
     girl.addEventListener("pointermove", function(e){ if(!dragging) return; var p=toSvg(e); dx=p.x-sx; dy=Math.min(0,Math.max(-110,p.y-sy)); dx=Math.max(-200,Math.min(200,dx)); girl.style.transform="translate("+dx+"px,"+dy+"px)"; var n=nearest(); ["a","b","c"].forEach(function(k){ $("#door-"+k).classList.toggle("near", k===n); }); });
     function drop(){ if(!dragging) return; dragging=false; girl.classList.remove("drag"); var n=nearest();
-      if (n){ girl.style.transform="translate("+dx+"px,"+dy+"px)"; girl.style.setProperty("--gx", doorX[n]+"px"); requestAnimationFrame(function(){ girl.style.transform=""; girl.classList.add("go"); }); renderDoor(n,false); }
-      else { girl.classList.add("back"); girl.style.transform="translate(0,0)"; dx=0; dy=0; setTimeout(function(){ girl.classList.remove("back"); girl.style.transform=""; girl.classList.add("think"); }, 520); ["a","b","c"].forEach(function(k){ $("#door-"+k).classList.remove("near"); }); } }
+      girl.classList.add("back"); girl.style.transform="translate(0,0)"; dx=0; dy=0;
+      setTimeout(function(){ girl.classList.remove("back"); girl.style.transform=""; girl.classList.add("think"); }, 520);
+      ["a","b","c"].forEach(function(k){ $("#door-"+k).classList.remove("near"); });
+      // dropping her on a door never skips the quiz: it opens it
+      if (n){ if (cur<0) show(0); quizEl.scrollIntoView({behavior: reduce?"auto":"smooth", block: phone.matches?"start":"center"}); } }
     girl.addEventListener("pointerup", drop); girl.addEventListener("pointercancel", drop);
   }
 
