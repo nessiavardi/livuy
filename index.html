@@ -1209,7 +1209,7 @@
 
   /* ===== render ===== */
   function renderDoor(k, viaQuiz){
-    var D=DOORS[k]; chosen=k;
+    var D=DOORS[k]; chosen=k; var af=$(".how .after"); if (af) af.hidden=(k!=="a");
     ["a","b","c"].forEach(function(x){ $("#door-"+x).classList.toggle("lit", x===k); $("#door-"+x).classList.remove("near"); });
     var res=$("#result"); res.classList.add("on");
     $("#rk").textContent = viaQuiz ? "הסדר שלך" : "בחרת בעצמך";
@@ -1257,7 +1257,7 @@
   show(-1);
   $("#redo").addEventListener("click", function(){
     answers=[]; for (var ri=0; ri<N; ri++) answers.push(null); chosen=null;
-    $$("#qdoors span").forEach(function(e){ e.classList.remove("lit"); });
+    $$("#qdoors span").forEach(function(e){ e.classList.remove("lit"); }); var af0=$(".how .after"); if (af0) af0.hidden=false;
     $$(".qstep button").forEach(function(b){ b.classList.remove("on","b","c"); });
     $("#result").classList.remove("on"); resetDoors(); resetPrice();
     ["a","b","c"].forEach(function(x){ $("#door-"+x).classList.remove("lit","near"); $("#sc-"+x).textContent=""; });
@@ -1296,12 +1296,12 @@
     tr.addEventListener("touchstart", function(){ hold=Date.now()+1500; }, {passive:true});
     $$(".sbtn",sc).forEach(function(b){ b.addEventListener("click", function(){ var w=tr.clientWidth*0.7; var rtl=getComputedStyle(tr).direction==="rtl"; var sign=b.classList.contains("next")?-1:1; if(!rtl) sign=-sign; tr.scrollBy({left:sign*w, behavior:"smooth"}); hold=Date.now()+1500; }); });
     if (!reduce){
-      var vis=false, speed = sc.id==="wastrip" ? 0.9 : 0.6;
+      var vis=false, acc=0, speed = sc.id==="wastrip" ? 0.9 : 0.6;
       if ("IntersectionObserver" in window){ new IntersectionObserver(function(en){ vis=en[0].isIntersecting; },{threshold:.05}).observe(sc); } else vis=true;
       (function tick(){
         if (vis && !down && Date.now()>hold){
           var rtl=getComputedStyle(tr).direction==="rtl";
-          tr.scrollLeft += (rtl?-1:1)*speed; wrap();
+          acc += speed; if (acc>=1){ var st=Math.floor(acc); acc-=st; tr.scrollLeft += (rtl?-1:1)*st; wrap(); }
         }
         requestAnimationFrame(tick);
       })();
