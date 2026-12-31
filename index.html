@@ -1134,7 +1134,7 @@
     var size=40, gap=6, rows=[[0],[-1,1],[-2,0,2],[-3,-1,1,3]], pos=[];
     rows.forEach(function(r,ri){ r.forEach(function(c){ pos.push({x:c*(size+gap)/2, y:40+ri*(size+gap)}); }); });
     var keepIdx=[6,4,8]; // three cubes from the lower rows become her bedidim
-    var W = mtn.clientWidth||600, cw = Math.max(96, Math.min(150, Math.floor((W-36)/3)-10)), kw = cw+12, dir = 1;
+    var W = mtn.clientWidth||600, cw = Math.max(96, Math.min(150, Math.floor((W-36)/3)-10)), kw = cw+12, dir = -1;
     if (phone.matches){ cw = Math.min(150, Math.floor((W-20)/3)-8); kw = cw+8; dir = -1; }
     mtn.style.setProperty("--cw", cw+"px");
     pos.forEach(function(p,i){
