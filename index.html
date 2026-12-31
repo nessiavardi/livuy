@@ -391,6 +391,87 @@
     .qstep.on{animation:none}
     .cube{transition:none}
   }
+  /* ===== 5.2: mountain, stronger and readable (all screens) ===== */
+  .mtn .cube{background:var(--c-pink-mid);box-shadow:0 8px 14px -6px rgba(52,31,17,.45)}
+  .mtn .cube:nth-child(3n+2){background:var(--c-peri)}
+  .mtn .cube:nth-child(3n){background:var(--c-yellow-deep)}
+  .mtn .cap2{bottom:auto;top:14px}
+  .mtn.play .cube.keep{transform:translate(var(--kx),92px)}
+  .dk-m,.hero__go,.qdoors{display:none}
+
+  /* ===== 5.2: phone only. nothing here applies above 760px ===== */
+  @media (max-width:760px){
+    body{line-height:1.6}
+    p{font-size:1rem}
+    section{padding:48px 0}
+    /* hero: one screen, one action */
+    .hero{padding:22px 0 40px}
+    .hero__brand{margin-bottom:1.1rem}
+    .hero h1{font-size:clamp(1.55rem,7.2vw,2rem)}
+    .dk-d{display:none}.dk-m{display:inline}
+    .hero__dek{font-size:1.05rem;margin-top:.8rem}
+    .hero__go{display:flex;width:100%;margin-top:1.2rem}
+    .scene{height:190px}
+    .scene .hint{bottom:auto;top:10px}
+    .quiz{margin-top:20px;padding:1.1rem}
+    .quiz:not(.started) .qprog{display:none}
+    .how3{gap:.5rem}
+    .h3i{padding:.6rem .9rem}
+    .h3i .bignum{font-size:1.5rem;grid-row:auto}
+    .h3i small{display:none}
+    .qintro{gap:.9rem}
+    .qintro .btn{width:100%}
+    /* quiz: fills the screen, stable height, doors visible */
+    .quiz.started{min-height:calc(100svh - 20px);display:flex;flex-direction:column;scroll-margin-top:10px}
+    .quiz.started .qnav{margin-top:auto;padding-top:1rem}
+    .quiz.started .qdoors{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:1.1rem}
+    .qdoors span{text-align:center;font-family:var(--font-head);font-weight:700;font-size:.82rem;line-height:1.2;padding:.5rem .2rem;border-radius:12px 12px 4px 4px;background:var(--c-pink-soft);opacity:.45;transition:opacity .4s,transform .4s,box-shadow .4s}
+    .qdoors span:nth-child(2){background:var(--c-sky)}
+    .qdoors span:nth-child(3){background:var(--c-yellow)}
+    .qdoors span.lit{opacity:1;transform:translateY(-3px);box-shadow:0 8px 16px -8px rgba(201,55,154,.6)}
+    .qstep .t{min-height:2.5em}
+    .qstep .opts button{min-height:4.7rem;padding:.9rem 1rem}
+    /* result */
+    .result .box{padding:1.1rem}
+    .rbanner{padding:.9rem 1.1rem;gap:.4rem .8rem;margin-bottom:1.1rem}
+    .rbanner .dur{margin-inline-start:0}
+    .heard li b{display:block;font-weight:400;font-size:.93rem;margin-top:.15rem}
+    .mtn.play .cube.keep{transform:translate(var(--kx),86px)}
+    .mtn.play .cube.keep b{font-size:1.4rem}
+    .result .next{padding:1.1rem}
+    .result .next .acts{flex-direction:column}
+    .result .next .acts .btn{width:100%}
+    .result .next .btn--ghost{border:1.5px solid rgba(52,31,17,.2);box-shadow:none}
+    /* doors: short until she is sorted, then her door in full */
+    .dc{padding:1.4rem 1.2rem;gap:.6rem}
+    .doors .grid:not(.solo) .dc>p,.doors .grid:not(.solo) .dc .who{display:none}
+    /* how: swipe instead of four stacked cards */
+    .tl{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:1.6rem -18px 0;padding:4px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .tl::-webkit-scrollbar{display:none}
+    .step{flex:0 0 80%;scroll-snap-align:center;padding:1.2rem 1.1rem 1.3rem}
+    /* proof */
+    .proof .nums{grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.4rem}
+    .proof .num{padding:.8rem .5rem .7rem;border-radius:16px;text-align:center}
+    .proof .num b{font-size:1.9rem}
+    .proof .num span{font-size:.76rem;line-height:1.3;display:block;margin-top:.2rem}
+    .proof .vids{margin-top:2rem;gap:1.6rem}
+    .vcard{grid-template-columns:132px 1fr;gap:.9rem}
+    .vcard .frame{max-width:none;padding:5px;border-radius:16px}
+    .vcard video{border-radius:12px}
+    .vcard .q{font-size:.92rem;line-height:1.55;padding-top:1.2rem}
+    .vcard .q::before{font-size:2.6rem;top:-.5rem}
+    /* duplicates that only add length on a phone */
+    .polas,.about .stats{display:none}
+    /* closing steps: a clean column */
+    .steps{flex-direction:column;gap:.3rem}
+    .steps i{transform:rotate(-90deg)}
+    .js .steps.in i{transform:rotate(-90deg)}
+  }
+  @media (hover:none){
+    .btn:hover{transform:none}
+    .btn:hover .rl>span:first-child{transform:none}
+    .btn:hover .rl>span:last-child{transform:translateY(120%)}
+  }
 </style>
 </head>
 <body>
@@ -407,7 +488,8 @@
     <div class="hero__top">
       <div>
         <h1>בואי תעשי לעצמך <em>סדר</em>.<br>לפני שאת בכלל שוקלת ליווי</h1>
-        <p class="hero__dek">זה <b>מיון</b>, לא דף מכירה. את עונה על 8 שאלות קצרות, גם על מה שכואב וגם על מה שמפחיד, ואני ממיינת: איפה את עומדת, מה הבדיד הראשון שלך, ואיזו דלת מתאימה לך. בחינם, בלי מייל, ובלי שאף אחד מתקשר אחרי.</p>
+        <p class="hero__dek"><span class="dk-d">זה <b>מיון</b>, לא דף מכירה. את עונה על 8 שאלות קצרות, גם על מה שכואב וגם על מה שמפחיד, ואני ממיינת: איפה את עומדת, מה הבדיד הראשון שלך, ואיזו דלת מתאימה לך. בחינם, בלי מייל, ובלי שאף אחד מתקשר אחרי.</span><span class="dk-m">זה <b>מיון</b>, לא דף מכירה. 8 שאלות קצרות, ותדעי איפה את עומדת ומה הבדיד הראשון שלך. בחינם, ובלי מייל.</span></p>
+        <button class="btn btn--lg hero__go" id="qstart2" type="button">מתחילות</button>
       </div>
       <div class="scene" id="scene">
         <div class="hint">אפשר גם לגרור אותה לדלת</div>
@@ -465,6 +547,7 @@
         <div class="qlabel"><span class="qtag">המיון</span><h2 id="qtitle">ככה זה עובד</h2></div>
         <div class="qprog" aria-hidden="true"><i id="qbar"></i></div>
       </div>
+      <div class="qdoors" id="qdoors" aria-hidden="true"><span data-k="a">עסק מאפס</span><span data-k="b">העסק רץ</span><span data-k="c">יוצרת תוכן</span></div>
       <div class="qintro" id="qintro">
         <div class="how3">
           <div class="h3i"><span class="bignum">1</span><span>8 שאלות קצרות</span><small>איפה את, מה כואב, מה מפחיד</small></div>
@@ -1004,9 +1087,11 @@
   for (var ai=0; ai<N; ai++) answers.push(null);
   var girl = $("#girl");
   var doorX = {a: 143, b: -2, c: -147};
+  var phone = window.matchMedia ? window.matchMedia("(max-width:760px)") : {matches:false};
+  var quizEl = $("#quiz");
   function show(i){
     cur = i;
-    qintro.hidden = (i>=0); qnav.hidden = (i<0);
+    qintro.hidden = (i>=0); qnav.hidden = (i<0); quizEl.classList.toggle("started", i>=0);
     steps.forEach(function(st,k){ st.classList.toggle("on", k===i); });
     if (i<0){ qtitle.textContent="ככה זה עובד"; qbar.style.width="0"; return; }
     qtitle.textContent = "שאלה "+(i+1)+" מתוך "+N;
@@ -1022,6 +1107,7 @@
     ["a","b","c"].forEach(function(k){
       var d=$("#door-"+k), t=$("#sc-"+k);
       d.classList.toggle("lit", sc[k]>0 && sc[k]>=Math.max(sc.a,sc.b,sc.c));
+      var qd=$('#qdoors [data-k="'+k+'"]'); if (qd) qd.classList.toggle("lit", d.classList.contains("lit"));
       t.textContent = sc[k] ? "✓".repeat(Math.min(Math.round(sc[k]),8)) : "";
     });
   }
@@ -1048,7 +1134,8 @@
     var size=40, gap=6, rows=[[0],[-1,1],[-2,0,2],[-3,-1,1,3]], pos=[];
     rows.forEach(function(r,ri){ r.forEach(function(c){ pos.push({x:c*(size+gap)/2, y:40+ri*(size+gap)}); }); });
     var keepIdx=[6,4,8]; // three cubes from the lower rows become her bedidim
-    var W = mtn.clientWidth||600, cw = Math.max(96, Math.min(150, Math.floor((W-36)/3)-10)), kw = cw+12;
+    var W = mtn.clientWidth||600, cw = Math.max(96, Math.min(150, Math.floor((W-36)/3)-10)), kw = cw+12, dir = 1;
+    if (phone.matches){ cw = Math.min(150, Math.floor((W-20)/3)-8); kw = cw+8; dir = -1; }
     mtn.style.setProperty("--cw", cw+"px");
     pos.forEach(function(p,i){
       var d=document.createElement("div"); d.className="cube";
@@ -1056,7 +1143,7 @@
       var k = keepIdx.indexOf(i);
       if (k>-1){
         d.classList.add("keep");
-        d.style.setProperty("--kx", ((k-1)*kw)+"px");
+        d.style.setProperty("--kx", (dir*(k-1)*kw)+"px");
         d.innerHTML = "<b>"+(k+1)+"</b><span>"+D.short[k]+"</span>";
       } else {
         d.classList.add("out");
@@ -1071,7 +1158,7 @@
   function playMountain(){ if (!mtn.classList.contains("play")) mtn.classList.add("play"); }
   window.addEventListener("resize", function(){ if (chosen && !mtn.classList.contains("play")) buildMountain(DOORS[chosen]); });
   if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){ if (en[0].isIntersecting && cubes.length) setTimeout(playMountain, reduce?0:700); },{threshold:.5}).observe(mtn);
+    new IntersectionObserver(function(en){ if (en[0].isIntersecting && cubes.length) setTimeout(playMountain, reduce?0:1900); },{threshold:.6}).observe(mtn);
   }
 
   /* ===== doors: all three for a moment, then only hers ===== */
@@ -1094,12 +1181,12 @@
         doorsGrid.classList.add("solo");
         $("#dh").innerHTML='הדלת שלך: <em>'+D.name+'</em>';
         $("#solonote").classList.add("on");
-        $$(".more",mine).forEach(function(m){ m.open=true; });
+        if (!phone.matches) $$(".more",mine).forEach(function(m){ m.open=true; });
       }, reduce?0:650);
     }, reduce?0:1800);
   }
   function tryDoors(){ if (pendingDoor && doorsVisible && !doorsPlayed) playDoors(pendingDoor); }
-  if ("IntersectionObserver" in window){ new IntersectionObserver(function(en){ doorsVisible=en[0].isIntersecting; tryDoors(); },{threshold:.35}).observe($("#doors")); } else doorsVisible=true;
+  if ("IntersectionObserver" in window){ new IntersectionObserver(function(en){ var e=en[0]; doorsVisible = e.isIntersecting && (e.intersectionRatio>=.35 || e.intersectionRect.height>=window.innerHeight*.5); tryDoors(); },{threshold:[0,.05,.1,.15,.2,.25,.3,.35,.5,.75]}).observe($("#doors")); } else doorsVisible=true;
   if ($("#redo2")) $("#redo2").addEventListener("click", function(){ $("#redo").click(); });
 
   /* ===== price: only her track ===== */
@@ -1164,10 +1251,13 @@
     });
   });
   back.addEventListener("click", function(){ if (cur>0) show(cur-1); });
-  $("#qstart").addEventListener("click", function(){ show(0); });
+  function startQuiz(){ show(0); if (phone.matches) quizEl.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); }
+  $("#qstart").addEventListener("click", startQuiz);
+  if ($("#qstart2")) $("#qstart2").addEventListener("click", startQuiz);
   show(-1);
   $("#redo").addEventListener("click", function(){
     answers=[]; for (var ri=0; ri<N; ri++) answers.push(null); chosen=null;
+    $$("#qdoors span").forEach(function(e){ e.classList.remove("lit"); });
     $$(".qstep button").forEach(function(b){ b.classList.remove("on","b","c"); });
     $("#result").classList.remove("on"); resetDoors(); resetPrice();
     ["a","b","c"].forEach(function(x){ $("#door-"+x).classList.remove("lit","near"); $("#sc-"+x).textContent=""; });
