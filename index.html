@@ -1282,24 +1282,26 @@
 
   /* ===== scrollers: always moving, draggable, infinite ===== */
   $$(".scroller").forEach(function(sc){
-    var tr=$(".scroller__track",sc), down=false, sx=0, sl=0, moved=0, hold=0;
+    var tr=$(".scroller__track",sc), touching=false, down=false, sx=0, sl=0, moved=0, hold=0;
     // duplicate the items once so the strip can loop without a visible jump
     var items=Array.prototype.slice.call(tr.children);
     items.forEach(function(it){ var c=it.cloneNode(true); c.setAttribute("aria-hidden","true"); tr.appendChild(c); });
     function half(){ return tr.scrollWidth/2; }
     function wrap(){ var h=half(), x=Math.abs(tr.scrollLeft); if (x>=h) tr.scrollLeft = (tr.scrollLeft<0? tr.scrollLeft+h : tr.scrollLeft-h); if (x<0) tr.scrollLeft=0; }
-    tr.addEventListener("pointerdown", function(e){ down=true; moved=0; sx=e.clientX; sl=tr.scrollLeft; tr.classList.add("drag"); tr.setPointerCapture && tr.setPointerCapture(e.pointerId); });
+    tr.addEventListener("pointerdown", function(e){ if (e.pointerType && e.pointerType!=="mouse") return; down=true; moved=0; sx=e.clientX; sl=tr.scrollLeft; tr.classList.add("drag"); tr.setPointerCapture && tr.setPointerCapture(e.pointerId); });
     tr.addEventListener("pointermove", function(e){ if(!down) return; var d=e.clientX-sx; moved+=Math.abs(d); tr.scrollLeft = sl - d; wrap(); });
     function up(){ down=false; tr.classList.remove("drag"); hold=Date.now()+800; }
     tr.addEventListener("pointerup", up); tr.addEventListener("pointercancel", up); tr.addEventListener("pointerleave", function(){ if(down) up(); });
     tr.addEventListener("click", function(e){ if (moved>6){ e.preventDefault(); e.stopPropagation(); } }, true);
-    tr.addEventListener("touchstart", function(){ hold=Date.now()+1500; }, {passive:true});
+    tr.addEventListener("touchstart", function(){ touching=true; }, {passive:true});
+    function tend(){ touching=false; hold=Date.now()+1200; }
+    tr.addEventListener("touchend", tend, {passive:true}); tr.addEventListener("touchcancel", tend, {passive:true});
     $$(".sbtn",sc).forEach(function(b){ b.addEventListener("click", function(){ var w=tr.clientWidth*0.7; var rtl=getComputedStyle(tr).direction==="rtl"; var sign=b.classList.contains("next")?-1:1; if(!rtl) sign=-sign; tr.scrollBy({left:sign*w, behavior:"smooth"}); hold=Date.now()+1500; }); });
-    if (!reduce){
+    {
       var vis=false, acc=0, speed = sc.id==="wastrip" ? 0.9 : 0.6;
       if ("IntersectionObserver" in window){ new IntersectionObserver(function(en){ vis=en[0].isIntersecting; },{threshold:.05}).observe(sc); } else vis=true;
       (function tick(){
-        if (vis && !down && Date.now()>hold){
+        if (vis && !down && !touching && Date.now()>hold){
           var rtl=getComputedStyle(tr).direction==="rtl";
           acc += speed; if (acc>=1){ var st=Math.floor(acc); acc-=st; tr.scrollLeft += (rtl?-1:1)*st; wrap(); }
         }
@@ -1307,6 +1309,20 @@
       })();
     }
   });
+
+  /* phone: the "how it works" cards advance on their own until she touches them */
+  (function(){
+    var tl=$(".tl"); if (!tl || !phone.matches) return;
+    var cards=Array.prototype.slice.call(tl.children), idx=0, stopped=false, tlvis=false;
+    tl.addEventListener("touchstart", function(){ stopped=true; }, {passive:true});
+    if ("IntersectionObserver" in window){ new IntersectionObserver(function(en){ tlvis=en[0].isIntersecting; },{threshold:.6}).observe(tl); } else tlvis=true;
+    setInterval(function(){
+      if (!tlvis || stopped) return;
+      idx=(idx+1)%cards.length;
+      var c=cards[idx].getBoundingClientRect(), t=tl.getBoundingClientRect();
+      tl.scrollBy({left:(c.left+c.width/2)-(t.left+t.width/2), behavior:"smooth"});
+    }, 3600);
+  })();
 
   /* ambient loops */
   $$(".pitem video").forEach(function(v){
